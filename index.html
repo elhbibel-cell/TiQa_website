@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="منصة ثقة للتوجيه الأكاديمي والمهني والتسجيل عن بعد بالمغرب. نقدم خدمات المواكبة، تتبع الملفات، والتسجيل في مؤسسات التكوين المهني والجامعات.">
+    <title>ثقة | Tiqa Kh - للتوجيه الأكاديمي والمهني والتسجيل عن بعد</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-color: #0F172A;
+            --secondary-color: #1E3A8A;
+            --accent-color: #D97706;
+            --accent-hover: #B45309;
+            --bg-light: #F8FAFC;
+            --bg-white: #FFFFFF;
+            --text-dark: #1E293B;
+            --text-muted: #64748B;
+            --border-color: #E2E8F0;
+            --drawer-width: 320px;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.3s ease;
+        }
+
+        /* --- الهيدر الجديد المستوحى من التطبيق --- */
+        .app-header {
+            background-color: var(--primary-color);
+            padding: 12px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .header-action-btn {
+            background: none;
+            border: none;
+            color: #ffffff;
+            font-size: 24px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            transition: background 0.3s ease;
+        }
+
+        .header-action-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .header-logo-center {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .header-logo-center img {
+            height: 55px;
+            width: 55px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 2px solid var(--accent-color);
+        }
+
+        /* --- شريط المستجدات المتحرك (Ticker) --- */
+        .news-ticker-bar {
+            background-color: var(--bg-white);
+            border-bottom: 1px solid var(--border-color);
+            padding: 8px 5%;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .ticker-badge {
+            background-color: var(--accent-color);
+            color: #ffffff;
+            padding: 4px 12px;
+            font-size: 12px;
+            font-weight: 700;
+            border-radius: 20px;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            animation: pulse 2s infinite;
+        }
+
+        .ticker-content {
+            font-size: 13px;
+            color: var(--text-dark);
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+        }
+
+        /* --- نظام الصفحات الديناميكية (Views Router) --- */
+        .page-view {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out forwards;
+        }
+
+        .page-view.active-view {
+            display: block;
+        }
+
+        /* --- تنسيقات الصفحة الرئيسية المحدثة --- */
+        .promo-section {
+            padding: 20px 5% 5px 5%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .promo-card {
+            background: var(--bg-white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            border: 1px solid var(--border-color);
+        }
+
+        .promo-card img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .main-container {
+            padding: 20px 5% 60px 5%;
+            display: grid;
+            grid-template-columns: 2.3fr 1fr;
+            gap: 25px;
+        }
+
+        .section-block {
+            background-color: var(--bg-white);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+            border: 1px solid var(--border-color);
+        }
+
+        .block-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-right: 4px solid var(--accent-color);
+            padding-right: 10px;
+            margin-bottom: 20px;
+        }
+
+        .block-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .more-btn {
+            background-color: var(--accent-color);
+            color: white;
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .more-btn:hover {
+            background-color: var(--accent-hover);
+        }
+
+        /* قائمة الخدمات بنمط الأسطر (نفس لقطة الشاشة) */
+        .horizontal-posts-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .horizontal-post-card {
+            display: flex;
+            gap: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border-color);
+            align-items: center;
+        }
+
+        .horizontal-post-card:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .h-post-img {
+            width: 100px;
+            height: 70px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .h-post-info {
+            flex: 1;
+        }
+
+        .h-post-date {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .h-post-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-dark);
+            line-height: 1.4;
+        }
+
+        /* كرت العرض الكبير (آخر المشاركات) */
+        .featured-large-card {
+            background: var(--bg-white);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        .featured-large-img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+        }
+
+        .featured-large-content {
+            padding: 20px;
+        }
+
+        /* --- القائمة الجانبية المنبثقة الاحترافية (Drawer Menu) --- */
+        .menu-drawer-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .menu-drawer-overlay.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .menu-drawer {
+            position: fixed;
+            top: 0;
+            right: calc(-1 * var(--drawer-width));
+            width: var(--drawer-width);
+            height: 100%;
+            background-color: var(--bg-white);
+            z-index: 1001;
+            box-shadow: -5px 0 25px rgba(0,0,0,0.15);
+            transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .menu-drawer.open {
+            right: 0;
+        }
+
+        .drawer-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .drawer-socials {
+            display: flex;
+            gap: 10px;
+        }
+
+        .social-icon-circle {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background-color: var(--bg-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        .drawer-close-btn {
+            font-size: 22px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--text-dark);
+        }
+
+        .drawer-links-list {
+            list-style: none;
+            padding: 10px 0;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        .drawer-links-list li a {
+            display: block;
+            padding: 14px 25px;
+            font-weight: 600;
+            font-size: 15px;
+            border-bottom: 1px solid rgba(0,0,0,0.02);
+            color: var(--text-dark);
+        }
+
+        .drawer-links-list li a:hover, .drawer-links-list li.active a {
+            background-color: rgba(30, 58, 186, 0.05);
+            color: var(--secondary-color);
+            border-right: 4px solid var(--accent-color);
+        }
+
+        /* شبكة الأزرار السفلية في القائمة الجانبية */
+        .drawer-footer-grid {
+            padding: 20px;
+            background-color: var(--bg-light);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .drawer-grid-btn {
+            background: var(--bg-white);
+            border: 1px solid var(--border-color);
+            padding: 8px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            text-align: center;
+            color: var(--text-dark);
+        }
+
+        .drawer-grid-btn.full-width {
+            grid-column: span 2;
+        }
+
+        .drawer-grid-btn:hover {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+        }
+
+        /* --- شريط البحث المنبثق السفلي --- */
+        .search-popup {
+            position: fixed;
+            bottom: -80px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 500px;
+            background: var(--bg-white);
+            padding: 12px;
+            border-radius: 30px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+            display: flex;
+            gap: 10px;
+            z-index: 999;
+            transition: bottom 0.3s ease;
+            border: 1px solid var(--border-color);
+        }
+
+        .search-popup.open {
+            bottom: 25px;
+        }
+
+        .search-input {
+            flex: 1;
+            border: none;
+            outline: none;
+            padding: 5px 15px;
+            font-size: 14px;
+        }
+
+        /* --- تنسيقات صفحات الـ Views المستقلة --- */
+        .internal-page-container {
+            padding: 40px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-family: inherit;
+        }
+
+        .submit-btn {
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        /* --- الشريط الجانبي والفوتر الثابت --- */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .widget {
+            background-color: var(--bg-white);
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid var(--border-color);
+        }
+
+        .widget-title {
+            font-size: 16px;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--border-color);
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+
+        .partner-logo-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .partner-logo-grid img {
+            width: 100%;
+            height: 60px;
+            object-fit: contain;
+        }
+
+        .main-footer {
+            background-color: var(--primary-color);
+            color: #ffffff;
+            padding: 40px 5% 20px 5%;
+            border-top: 4px solid var(--accent-color);
+            margin-top: 40px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr;
+            gap: 30px;
+        }
+
+        .footer-col h3 {
+            color: var(--accent-color);
+            margin-bottom: 15px;
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            justify-content: center;
+        }
+
+        .copyright-bar {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            text-align: center;
+            font-size: 13px;
+            opacity: 0.7;
+        }
+
+        /* الأزرار العائمة السفلية */
+        .floating-actions {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 998;
+        }
+
+        .floating-btn {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 20px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s ease;
+        }
+
+        .floating-btn.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* التجاوب */
+        @media (max-width: 992px) {
+            .promo-section, .main-container, .footer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ميكانيزمات التحريك */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body id="top">
+
+    <header class="app-header">
+        <button class="header-action-btn" id="menuToggle" aria-label="افتح القائمة">☰</button>
+        
+        <div class="header-logo-center">
+            <img src="1000756789.png" alt="Tiqa Logo">
+        </div>
+
+        <button class="header-action-btn" id="searchToggle" aria-label="بحث">🔍</button>
+    </header>
+
+    <div class="news-ticker-bar">
+        <div class="ticker-badge">📢 مباراة جديدة</div>
+        <div class="ticker-content" id="current-date">جاري تحميل أحدث مستجدات التوجيه...</div>
+    </div>
+
+    <div id="view-home" class="page-view active-view">
+        <section class="promo-section">
+            <div class="promo-card">
+                <img src="1000756802.jpg" alt="خدمة التسجيل عن بعد - ثقة">
+            </div>
+            <div class="promo-card">
+                <img src="1000756800.jpg" alt="رحلة نجاحك تبدأ مع ثقة">
+            </div>
+        </section>
+
+        <main class="main-container">
+            <div class="main-feed">
+                <div class="section-block">
+                    <div class="block-header">
+                        <h2 class="block-title">خدماتنا المعتمدة</h2>
+                        <a href="#" class="more-btn route-link" data-target="view-services">عرض المزيد</a>
+                    </div>
+                    <div class="horizontal-posts-list">
+                        <div class="horizontal-post-card">
+                            <div class="h-post-info">
+                                <div class="h-post-date">📅 17 إبريل، 2026</div>
+                                <h3 class="h-post-title">خدمات التسجيل الإلكتروني الاحترافي في المدارس والمعاهد بالمغرب لعام 2026</h3>
+                            </div>
+                            <img src="1000756784.png" alt="التسجيل عن بعد" class="h-post-img">
+                        </div>
+                        <div class="horizontal-post-card">
+                            <div class="h-post-info">
+                                <div class="h-post-date">📅 8 مارس، 2026</div>
+                                <h3 class="h-post-title">الدليل الشامل لجميع المدارس والمعاهد العمومية العليا لما بعد البكالوريا</h3>
+                            </div>
+                            <img src="1000756783.png" alt="الدليل الشامل" class="h-post-img">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-block">
+                    <div class="block-header">
+                        <h2 class="block-title">آخر المشاركات والمباريات</h2>
+                    </div>
+                    <div class="featured-large-card">
+                        <img src="1000756801.jpg" alt="المدرسة الوطنية العليا للفنون والمهن" class="featured-large-img">
+                        <div class="featured-large-content">
+                            <span style="background: var(--accent-color); color: white; padding: 2px 8px; font-size: 11px; font-weight: bold; border-radius: 4px;">جديد ومهم</span>
+                            <h3 style="margin-top: 10px; font-size: 17px; color: var(--primary-color);">مباراة ولوج المدرسة الوطنية العليا للفنون والمهن (ENSAM): الشروط والتخصصات وطريقة التسجيل المعتمدة</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <aside class="sidebar">
+                <div class="widget">
+                    <h3 class="widget-title">تابعنا على إنستغرام</h3>
+                    <img src="1000756807.jpg" alt="Instagram QR Code" style="width: 100%; max-width: 180px; display: block; margin: 0 auto 10px auto;">
+                    <p style="text-align: center; font-weight: bold; color: var(--accent-color);">@TIQA.KH</p>
+                </div>
+                <div class="widget">
+                    <h3 class="widget-title">مباريات ومستجدات التكوين المهني</h3>
+                    <div class="partner-logo-grid">
+                        <img src="1000756787.jpg" alt="OFPPT 1">
+                        <img src="1000756788.png" alt="OFPPT 2">
+                    </div>
+                </div>
+            </aside>
+        </main>
+    </div>
+
+    <div id="view-services" class="page-view">
+        <div class="internal-page-container">
+            <div class="section-block">
+                <div class="block-header">
+                    <h2 class="block-title">خدمات التسجيل الإلكتروني عن بعد</h2>
+                </div>
+                <p style="margin-bottom: 20px;">نحن نوفر لكم خدمة تتبع الملفات والمواكبة الكاملة للولوج إلى المؤسسات التعليمية العليا والمعاهد المغربية بكل أمان وخصوصية.</p>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+                    <div style="border: 1px solid var(--border-color); padding: 15px; border-radius: 8px; background: var(--bg-light);">
+                        <h4 style="color: var(--secondary-color); margin-bottom: 10px;">التسجيل في المدارس العليا</h4>
+                        <p style="font-size: 13px; color: var(--text-muted);">مواكبة شاملة لملفات الترشيح عتبات الانتقاء للمدارس الوطنية (ENSAM, ENCG, ENSA).</p>
+                    </div>
+                    <div style="border: 1px solid var(--border-color); padding: 15px; border-radius: 8px; background: var(--bg-light);">
+                        <h4 style="color: var(--secondary-color); margin-bottom: 10px;">مباريات التكوين المهني</h4>
+                        <p style="font-size: 13px; color: var(--text-muted);">حجز المقاعد والتسجيل في شعب مكتب التكوين المهني وإنعاش الشغل (OFPPT).</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="view-contests" class="page-view">
+        <div class="internal-page-container">
+            <div class="section-block">
+                <div class="block-header">
+                    <h2 class="block-title">مباريات التكوين المهني وإنعاش الشغل</h2>
+                </div>
+                <p>هنا تجدون لائحة شاملة ومحدثة دورياً بكافة المستجدات والشروط وعتبات الانتقاء الخاصة بمباريات التقني المتخصص والتقني لعام 2026.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="view-orientation" class="page-view">
+        <div class="internal-page-container">
+            <div class="section-block">
+                <div class="block-header">
+                    <h2 class="block-title">منصة التوجيه الأكاديمي والمهني</h2>
+                </div>
+                <img src="1000756786.jpg" alt="رسم المسار" style="width:100%; max-height:300px; object-fit:cover; border-radius:8px; margin-bottom:20px;">
+                <p>منصة ثقة تساعدكم في رسم معالم مستشاريتكم وتحديد الخيارات الأكاديمية والمهنية المناسبة لمعدلاتكم ورغباتكم الشخصية بذكاء مالي ومهني متقدم.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="view-contact" class="page-view">
+        <div class="internal-page-container">
+            <div class="section-block">
+                <div class="block-header">
+                    <h2 class="block-title">تواصل معنا فورياً</h2>
+                </div>
+                <form id="contactForm" onsubmit="event.preventDefault(); alert('تم استلام رسالتكم بنجاح، سنرد عليكم عبر البريد الإلكتروني في أقرب وقت!');">
+                    <div class="form-group">
+                        <label>الاسم الكامل</label>
+                        <input type="text" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label>البريد الإلكتروني</label>
+                        <input type="email" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label>نص الرسالة أو الاستفسار التوجيهي</label>
+                        <textarea class="form-control" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">إرسال الطلب</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer class="main-footer">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h3>منصة ثقة | Tiqa Kh</h3>
+                <p>خدمتكم وتوجيهكم بشكل آمن وموثوق هو غايتنا. نرافقكم في التسجيل الإلكتروني، وتتبع الملفات، وإشعاركم المستمر بأحدث التحديثات التعليمية والمهنية بالمملكة المغربية.</p>
+            </div>
+            <div class="footer-col">
+                <h3>خدماتنا الرئيسية</h3>
+                <p style="font-size: 13px; opacity: 0.8; line-height: 2;">• التسجيل الإلكتروني الاحترافي<br>• تتبع دقيق لحالة الملفات<br>• إعلام فوري ومستمر للزبون<br>• التركيز التام على الجودة والخصوصية</p>
+            </div>
+            <div class="footer-col">
+                <h3>قنوات التواصل الرسمية</h3>
+                <p style="font-size: 13px; opacity: 0.8;">البريد الإلكتروني المعتمد:<br><strong style="color: var(--accent-color);">tiqakhotwa@gmail.com</strong></p>
+                <div class="footer-socials">
+                    <span class="social-icon-circle">T</span>
+                    <span class="social-icon-circle">I</span>
+                    <span class="social-icon-circle">F</span>
+                    <span class="social-icon-circle">Y</span>
+                </div>
+            </div>
+        </div>
+        <div class="copyright-bar">
+            حقوق النشر محفوظة © منصة ثقة (Tiqa Kh) لعام 2026. طُوّر هذا النظام ليعمل بأعلى كفاءة لربط الصفحات داخلياً.
+        </div>
+    </footer>
+
+    <div class="menu-drawer-overlay" id="drawerOverlay"></div>
+    <div class="menu-drawer" id="menuDrawer">
+        <div class="drawer-header">
+            <div class="drawer-socials">
+                <span class="social-icon-circle">T</span>
+                <span class="social-icon-circle">I</span>
+                <span class="social-icon-circle">F</span>
+                <span class="social-icon-circle">Y</span>
+            </div>
+            <button class="drawer-close-btn" id="drawerClose">✕</button>
+        </div>
+        <ul class="drawer-links-list">
+            <li class="active"><a href="#" class="route-link" data-target="view-home">الرئيسية</a></li>
+            <li><a href="#" class="route-link" data-target="view-services">خدمات التسجيل عن بعد</a></li>
+            <li><a href="#" class="route-link" data-target="view-contests">مباريات التكوين المهني</a></li>
+            <li><a href="#" class="route-link" data-target="view-orientation">منصة التوجيه الأكاديمي</a></li>
+            <li><a href="#" class="route-link" data-target="view-contact">اتصل بنا</a></li>
+        </ul>
+        <div class="drawer-footer-grid">
+            <a href="#" class="drawer-grid-btn route-link" data-target="view-orientation">من نحن</a>
+            <a href="#" class="drawer-grid-btn">سياسة الاستخدام</a>
+            <a href="#" class="drawer-grid-btn">الأرشيف</a>
+            <a href="#" class="drawer-grid-btn">سياسة الخصوصية</a>
+            <a href="#" class="drawer-grid-btn full-width route-link" data-target="view-contact">اتصل بنا للمساعدة</a>
+        </div>
+    </div>
+
+    <div class="search-popup" id="searchPopup">
+        <input type="text" class="search-input" placeholder="ابحث عن المدارس، المباريات، أو الشعب الدراسي... ">
+        <button class="submit-btn" style="padding: 5px 15px; border-radius: 20px;" onclick="document.getElementById('searchPopup').classList.remove('open');">بحث</button>
+    </div>
+
+    <div class="floating-actions">
+        <button class="floating-btn" id="scrollToTopBtn">↑</button>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // 1. نظام محاكاة الصفحات والتحويل الديناميكي الفوري (Local SPA Router)
+            const routeLinks = document.querySelectorAll('.route-link');
+            const pageViews = document.querySelectorAll('.page-view');
+            const drawerLinks = document.querySelectorAll('.drawer-links-list li');
+
+            routeLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const targetViewId = link.getAttribute('data-target');
+                    
+                    // إخفاء جميع الصفحات وتفعيل الصفحة المطلوبة
+                    pageViews.forEach(view => {
+                        view.classList.remove('active-view');
+                    });
+                    const targetView = document.getElementById(targetViewId);
+                    if(targetView) {
+                        targetView.classList.add('active-view');
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }
+
+                    // تحديث الحالة النشطة في القائمة الجانبية
+                    drawerLinks.forEach(li => {
+                        li.classList.remove('active');
+                        const innerLink = li.querySelector('a');
+                        if(innerLink && innerLink.getAttribute('data-target') === targetViewId) {
+                            li.classList.add('active');
+                        }
+                    });
+
+                    // إغلاق القائمة والبحث تلقائياً بعد الانتقال
+                    closeDrawerMenu();
+                    document.getElementById('searchPopup').classList.remove('open');
+                });
+            });
+
+            // 2. تحديث شريط المستجدات بالتاريخ الحالي
+            const dateElement = document.getElementById('current-date');
+            if (dateElement) {
+                const today = new Date();
+                const formatter = new Intl.DateTimeFormat('ar-MA', {
+                    weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+                });
+                dateElement.textContent = `مستجدات منصة ثقة اليوم: ${formatter.format(today)} | تم تحديث شروط الولوج لعام 2026.`;
+            }
+
+            // 3. التحكم الكامل في القائمة الجانبية المنبثقة (Drawer Mechanics)
+            const menuToggle = document.getElementById('menuToggle');
+            const drawerClose = document.getElementById('drawerClose');
+            const menuDrawer = document.getElementById('menuDrawer');
+            const drawerOverlay = document.getElementById('drawerOverlay');
+
+            function openDrawerMenu() {
+                menuDrawer.classList.add('open');
+                drawerOverlay.classList.add('open');
+            }
+
+            function closeDrawerMenu() {
+                menuDrawer.classList.remove('open');
+                drawerOverlay.classList.remove('open');
+            }
+
+            if (menuToggle) menuToggle.addEventListener('click', openDrawerMenu);
+            if (drawerClose) drawerClose.addEventListener('click', closeDrawerMenu);
+            if (drawerOverlay) drawerOverlay.addEventListener('click', closeDrawerMenu);
+
+            // 4. تشغيل وإغلاق شريط البحث السفلي المنبثق
+            const searchToggle = document.getElementById('searchToggle');
+            const searchPopup = document.getElementById('searchPopup');
+
+            if (searchToggle) {
+                searchToggle.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    searchPopup.classList.toggle('open');
+                });
+            }
+
+            document.addEventListener('click', (e) => {
+                if (searchPopup && !searchPopup.contains(e.target) && e.target !== searchToggle) {
+                    searchPopup.classList.remove('open');
+                }
+            });
+
+            // 5. زر العودة إلى الأعلى الذكي
+            const scrollToTopBtn = document.getElementById('scrollToTopBtn');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 300) {
+                    scrollToTopBtn.classList.add('show');
+                } else {
+                    scrollToTopBtn.classList.remove('show');
+                }
+            });
+
+            if (scrollToTopBtn) {
+                scrollToTopBtn.addEventListener('click', () => {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            }
+        });
+    </script>
+</body>
+</html>
+
